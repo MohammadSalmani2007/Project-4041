@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "map.h"
+#include "player.h"
 
 int main (void){
     const int screenWidth = 900;
@@ -9,9 +10,9 @@ int main (void){
     SetTargetFPS(60);
     
     
-    
+    InitPlayer(TILE_SIZE);    
 
-while (!WindowShouldClose())
+while (!WindowShouldClose())        
 {
 
     BeginDrawing();
@@ -19,6 +20,8 @@ while (!WindowShouldClose())
 
     DrawMap();
 
+    DrawPlayer(); 
+    
     EndDrawing();
 }
 
