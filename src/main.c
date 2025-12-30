@@ -14,14 +14,18 @@ int main (void){
 
 while (!WindowShouldClose())        
 {
+    float speed = 180.0f;
+    float dt = GetFrameTime();
+    float rotationSpeed = 0.06;
 
     BeginDrawing();
     ClearBackground(LIGHTGRAY);
 
     DrawMap();
-
+    player_movement_pos(speed , dt , TILE_SIZE);
+    RotationOfDir(rotationSpeed);
     DrawPlayer(); 
-    
+    InitDrawLine(); 
     EndDrawing();
 }
 

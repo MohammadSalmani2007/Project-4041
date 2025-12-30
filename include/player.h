@@ -11,5 +11,8 @@ typedef struct {
 
 extern void InitPlayer(int TileSize);
 extern void DrawPlayer();
+extern void RotationOfDir(double speed);
+extern void player_movement_pos(float x , float y , int TileSize);
+extern void InitDrawLine();
 
 #endif
