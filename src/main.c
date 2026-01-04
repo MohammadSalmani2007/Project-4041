@@ -23,7 +23,10 @@ while (!WindowShouldClose())
     RotationOfDir(rotationSpeed);
 
     BeginDrawing();
-    ClearBackground(LIGHTGRAY);
+    ClearBackground(RAYWHITE);
+    DrawRectangle(0, 0, screenWidth, screenHeight / 2, (Color){135, 206, 235, 255});
+    DrawRectangle(0, screenHeight / 2, screenWidth, screenHeight / 2, (Color){61, 61, 0, 255});
+
 //The Main Raycasting Algorithm
     for (int x = 0; x < screenWidth; x++)
     {
@@ -85,15 +88,49 @@ while (!WindowShouldClose())
                 hit = 1;
             
         }
-        
 
+        double perpWallDist ;
+
+        if (side == 0)// vertical wall
+        {
+            perpWallDist = (mapX - player.pos.x / TILE_SIZE + (1 - stepX) / 2.0 ) / rayDir.x ;
+        }else{       //  horizontal wall
+            perpWallDist = (mapY - player.pos.y / TILE_SIZE + (1 - stepY) / 2.0 ) / rayDir.y ;
+        }
+        
+        int lineHeight = (int)(screenHeight / perpWallDist);
+
+        Vector2 drawLine_start ; 
+        Vector2 drawLine_end ;
+        drawLine_start.y = -lineHeight / 2 + screenHeight / 2; //this is top of the wall
+        drawLine_start.x = x;
+        drawLine_end.y   =  lineHeight / 2 + screenHeight / 2; //this is bottom of the wall
+        drawLine_end.x = x;
+
+        if(drawLine_start.y < 0) drawLine_start.y = 0  ;
+        if(drawLine_end.y >= screenHeight ) drawLine_end.y = screenHeight - 1;
+
+
+        Color wallColor;
+
+        if(side == 1){
+            wallColor = (Color){255, 174 , 0 , 255};
+
+             DrawLineEx(drawLine_start , drawLine_end , 2.0 , wallColor);
+        }
+        if(side == 0){
+            wallColor = (Color){230 , 157 , 0 , 255};
+            DrawLineEx(drawLine_start , drawLine_end , 2.0 , wallColor);
+        }
+
+            
         
     }
     
 
-    DrawMap();
-    DrawPlayer(); 
-    InitDrawLine(); 
+    // DrawMap();
+    // DrawPlayer(); 
+    // InitDrawLine(); 
     EndDrawing();
 }
 

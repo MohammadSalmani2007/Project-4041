@@ -29,7 +29,7 @@ void InitPlayer(int TileSize){
        player.pos = (Vector2){column  * TileSize + (TileSize/2) , row * TileSize + (TileSize/2) };
        //I changed the places of row and column , because of the map definition.
     }
-    player.dir = (Vector2){ 0.0f, -1.0f };
+    player.dir = (Vector2){ 0.0f, 1.0f };
     player.plane = (Vector2){ -player.dir.y * 0.66 , player.dir.x * 0.66};
 }
 
