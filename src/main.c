@@ -56,12 +56,12 @@ while (!WindowShouldClose())
         double sideDistY;
         
         if(rayDir.x < 0)
-            sideDistX = (player.pos.x / TILE_SIZE)  * deltaDistX;
+            sideDistX = (player.pos.x / TILE_SIZE - mapX)  * deltaDistX;
         else
             sideDistX = (mapX + 1.0 - player.pos.x / TILE_SIZE) * deltaDistX;
         
         if(rayDir.y < 0)
-            sideDistY = (player.pos.y / TILE_SIZE) * deltaDistY;
+            sideDistY = (player.pos.y / TILE_SIZE - mapY) * deltaDistY;
         else 
             sideDistY = (mapY + 1.0 - player.pos.y / TILE_SIZE) * deltaDistY;
 
@@ -81,7 +81,7 @@ while (!WindowShouldClose())
                 side = 1;
             }
 
-            if(map[mapX][mapY] > 0)
+            if(map[mapY][mapX] > 0)
                 hit = 1;
             
         }
