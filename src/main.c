@@ -31,6 +31,8 @@ while (!WindowShouldClose())
 
     Raycasting(screenWidth , screenHeight);
 
+    DrawMiniMap(screenWidth);
+
     EndDrawing();
 }
 
