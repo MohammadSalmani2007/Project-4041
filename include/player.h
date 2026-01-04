@@ -8,7 +8,7 @@ typedef struct {
     Vector2 plane;
 } Player;
 
-
+extern Player player;
 extern void InitPlayer(int TileSize);
 extern void DrawPlayer();
 extern void RotationOfDir(double speed);

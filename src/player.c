@@ -30,7 +30,7 @@ void InitPlayer(int TileSize){
        //I changed the places of row and column , because of the map definition.
     }
     player.dir = (Vector2){ 0.0f, -1.0f };
-    player.plane = (Vector2){ 0.66f, 0.0f };
+    player.plane = (Vector2){ -player.dir.y * 0.66 , player.dir.x * 0.66};
 }
 
 
@@ -42,13 +42,22 @@ void DrawPlayer(){
 
 void RotationOfDir(double speed){
     double oldDirX = player.dir.x;
+    double oldPlaneX = player.plane.x;
     if(IsKeyDown(KEY_RIGHT)){
+    //rotation of Dir
     player.dir.x = player.dir.x * cos(speed)- player.dir.y * sin(speed);
     player.dir.y = oldDirX * sin(speed)+ player.dir.y * cos(speed);
+    //rotation of Plane
+    player.plane.x = player.plane.x * cos(speed)- player.plane.y * sin(speed);
+    player.plane.y = oldPlaneX * sin(speed)+ player.plane.y * cos(speed);
     }
     if(IsKeyDown(KEY_LEFT)){
+    //rotation of Dir
     player.dir.x = player.dir.x * cos(-speed)- player.dir.y * sin(-speed);
     player.dir.y = oldDirX * sin(-speed)+ player.dir.y * cos(-speed);
+    //rotation of Plane 
+    player.plane.x = player.plane.x * cos(-speed)- player.plane.y * sin(-speed);
+    player.plane.y = oldPlaneX * sin(-speed)+ player.plane.y * cos(-speed);
     }
 }
 
@@ -101,4 +110,6 @@ void player_movement_pos(float speed, float dt, int TileSize)
 
 void InitDrawLine(){
     DrawLine((int)player.pos.x, (int)player.pos.y , (int)(player.pos.x + player.dir.x * 20), (int)(player.pos.y + player.dir.y * 20) , ORANGE );
+    DrawLine((int)player.pos.x, (int)player.pos.y , (int)(player.pos.x + player.plane.x * 20), (int)(player.pos.y + player.plane.y * 20) , BLUE );
+
 }
